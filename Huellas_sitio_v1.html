@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huellas — Adopción y bienestar de mascotas</title>
+<style>
+  :root{
+    --verde:   #2F4739;
+    --verde-2: #3D5B49;
+    --hueso:   #F4F0E6;
+    --papel:   #FFFDF8;
+    --oxido:   #B5551E;
+    --mostaza: #D9A441;
+    --tinta:   #23291F;
+    --linea:   #E1DACB;
+    --radius:  14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", "Trebuchet MS", Verdana, sans-serif;
+    background:var(--hueso);
+    color:var(--tinta);
+    line-height:1.5;
+  }
+  h1,h2,h3{
+    font-family:Georgia, "Times New Roman", serif;
+    margin:0 0 .4em 0;
+    color:var(--verde);
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;height:auto;display:block;}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 6vw;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:var(--verde);
+    color:var(--papel);
+    position:sticky;top:0;z-index:10;
+  }
+  .nav-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.5em;
+    font-family:Georgia,serif;font-weight:bold;
+    font-size:clamp(1.2rem, 4vw, 1.6rem);
+    color:var(--papel);
+  }
+  .logo .paw{color:var(--mostaza);font-size:1.3em;}
+  nav ul{
+    list-style:none;display:flex;gap:1.8em;margin:0;padding:0;
+    font-size:.95rem;
+  }
+  nav a{opacity:.9;padding:.3em 0;border-bottom:2px solid transparent;transition:.2s;}
+  nav a:hover{opacity:1;border-color:var(--mostaza);}
+  .cta-btn{
+    background:var(--oxido);color:#fff;padding:.55em 1.2em;
+    border-radius:30px;font-weight:600;font-size:.9rem;white-space:nowrap;
+  }
+  #menu-toggle{display:none;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .burger span{width:26px;height:3px;background:#fff;border-radius:2px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(180deg, var(--verde) 0%, var(--verde-2) 70%);
+    color:var(--papel);
+    padding:clamp(2.5rem, 6vw, 5rem) 6vw clamp(3rem, 7vw, 6rem);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:3vw;align-items:center;
+    max-width:1120px;margin:0 auto;
+  }
+  .hero h1{
+    color:#fff;
+    font-size:clamp(2rem, 5vw, 3.2rem);
+    line-height:1.1;
+  }
+  .hero p{font-size:clamp(1rem,2vw,1.15rem);opacity:.9;max-width:46ch;}
+  .hero .tag{
+    display:inline-block;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.35);
+    padding:.35em .9em;border-radius:30px;font-size:.8rem;
+    letter-spacing:.06em;text-transform:uppercase;margin-bottom:1em;
+  }
+  .hero-actions{display:flex;gap:1em;margin-top:1.6em;flex-wrap:wrap;}
+  .btn-primary{background:var(--mostaza);color:var(--tinta);padding:.8em 1.6em;border-radius:30px;font-weight:700;}
+  .btn-ghost{border:1px solid rgba(255,255,255,.6);color:#fff;padding:.8em 1.6em;border-radius:30px;font-weight:600;}
+
+  .tag-card{
+    background:var(--papel);color:var(--tinta);
+    border-radius:var(--radius);
+    padding:1.4em;
+    box-shadow:0 18px 40px rgba(0,0,0,.25);
+    transform:rotate(-2deg);
+  }
+  .tag-card .paw-big{font-size:2.4rem;}
+  .tag-card h3{margin-top:.3em;}
+  .stat-row{display:flex;gap:1.4em;margin-top:1em;flex-wrap:wrap;}
+  .stat b{display:block;font-size:1.5rem;color:var(--oxido);font-family:Georgia,serif;}
+  .stat span{font-size:.78rem;color:#555;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:clamp(2.5rem,6vw,4.5rem) 6vw;}
+  .section-head{max-width:640px;margin:0 auto 2.2em;text-align:left;}
+  .eyebrow{
+    color:var(--oxido);font-weight:700;font-size:.8rem;
+    letter-spacing:.1em;text-transform:uppercase;
+  }
+
+  /* ---------- FILTERS ---------- */
+  .filters{
+    display:flex;gap:1em;flex-wrap:wrap;
+    background:var(--papel);border:1px solid var(--linea);
+    border-radius:var(--radius);padding:1.2em;
+    max-width:1120px;margin:0 auto 2.4em;
+  }
+  .filters label{display:flex;flex-direction:column;font-size:.78rem;color:#555;gap:.35em;flex:1;min-width:140px;}
+  .filters select,.filters input{
+    padding:.6em;border:1px solid var(--linea);border-radius:8px;font-size:.9rem;background:#fff;
+  }
+  .filters button{
+    align-self:flex-end;background:var(--verde);color:#fff;border:none;
+    padding:.7em 1.4em;border-radius:8px;font-weight:600;cursor:pointer;
+  }
+
+  /* ---------- PET CARDS ---------- */
+  .grid-cards{
+    max-width:1120px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1.3em;
+  }
+  .pet-card{
+    background:var(--papel);border:1px solid var(--linea);
+    border-radius:var(--radius);overflow:hidden;
+  }
+  .pet-photo{
+    aspect-ratio:4/3;width:100%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:3rem;color:#fff;
+  }
+  .p1{background:#C77B3F;} .p2{background:#5C7A63;} .p3{background:#B5551E;} .p4{background:#8B9A6B;}
+  .pet-info{padding:1em 1.1em 1.3em;}
+  .pet-info h3{font-size:1.05rem;margin-bottom:.15em;}
+  .pet-meta{font-size:.8rem;color:#666;margin-bottom:.7em;}
+  .pet-info a{
+    font-size:.82rem;font-weight:700;color:var(--oxido);
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{
+    max-width:1120px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1.6em;
+  }
+  .step{background:var(--papel);border-left:4px solid var(--mostaza);border-radius:10px;padding:1.4em;}
+  .step .num{font-family:Georgia,serif;color:var(--verde);font-size:1.6rem;font-weight:bold;}
+
+  /* ---------- ADOPTION FORM ---------- */
+  .form-section{background:var(--verde);color:var(--papel);}
+  .form-section .section-head h2{color:#fff;}
+  .form-section .eyebrow{color:var(--mostaza);}
+  form.card-form{
+    background:var(--papel);color:var(--tinta);
+    border-radius:var(--radius);padding:clamp(1.4em,3vw,2.4em);
+    max-width:1120px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:1.1em 1.4em;
+  }
+  form.card-form .full{grid-column:1 / -1;}
+  form.card-form label{display:flex;flex-direction:column;font-size:.85rem;font-weight:600;gap:.4em;}
+  form.card-form input,form.card-form select,form.card-form textarea{
+    padding:.7em .8em;border:1px solid var(--linea);border-radius:8px;font-size:.95rem;font-family:inherit;
+  }
+  form.card-form small{font-weight:400;color:#777;font-size:.75rem;}
+  form.card-form button{
+    grid-column:1/-1;justify-self:start;
+    background:var(--oxido);color:#fff;border:none;
+    padding:.85em 1.8em;border-radius:30px;font-weight:700;font-size:1rem;cursor:pointer;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#1C2A20;color:#CBD3C8;padding:2.4em 6vw 1.6em;}
+  .footer-grid{
+    max-width:1120px;margin:0 auto;
+    display:grid;grid-template-columns:2fr 1fr 1fr;gap:2em;
+  }
+  footer h3{color:#fff;font-size:1.1rem;}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5em;font-size:.88rem;}
+  .footer-bottom{
+    max-width:1120px;margin:2em auto 0;padding-top:1.2em;border-top:1px solid #33463A;
+    font-size:.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6em;color:#8FA093;
+  }
+
+  /* ============ RESPONSIVE (mobile-first breakpoints) ============ */
+  @media (max-width:992px){
+    .hero-grid{grid-template-columns:1fr;}
+    .tag-card{transform:none;max-width:340px;}
+    .grid-cards{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    nav ul{
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--verde-2);flex-direction:column;
+      padding:1em 6vw;gap:0;display:none;
+    }
+    #menu-toggle:checked ~ nav ul{display:flex;}
+    nav ul li{border-bottom:1px solid rgba(255,255,255,.12);}
+    nav a{display:block;padding:.9em 0;}
+    .burger{display:flex;}
+    .nav-bar .cta-btn{display:none;}
+    form.card-form{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .grid-cards{grid-template-columns:1fr;}
+    .filters{flex-direction:column;}
+    .filters button{align-self:stretch;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:9vw;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-bar wrap" style="padding-left:0;padding-right:0;">
+    <a class="logo" href="#inicio"><span class="paw">🐾</span> Huellas</a>
+    <input type="checkbox" id="menu-toggle">
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#adopcion">Mascotas</a></li>
+        <li><a href="#refugios">Refugios</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <label class="burger" for="menu-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></label>
+    <a class="cta-btn" href="#solicitud">Quiero adoptar</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-grid">
+      <div>
+        <span class="tag">Refugios + adoptantes, en un solo lugar</span>
+        <h1>Cada huella merece un hogar</h1>
+        <p>Huellas conecta refugios y fundaciones de bienestar animal con personas listas para adoptar. Busca, conoce su historia y postúlate en minutos.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#adopcion">Ver mascotas en adopción</a>
+          <a class="btn-ghost" href="#refugios">Soy un refugio</a>
+        </div>
+      </div>
+      <aside class="tag-card" aria-label="Resumen de la plataforma">
+        <div class="paw-big">🐾</div>
+        <h3>Ficha de adopción</h3>
+        <p style="font-size:.9rem;color:#555;margin:.2em 0 0;">Cada mascota tiene su propia historia, estado de salud y refugio responsable.</p>
+        <div class="stat-row">
+          <div class="stat"><b>128</b><span>mascotas activas</span></div>
+          <div class="stat"><b>34</b><span>refugios aliados</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section id="adopcion">
+    <div class="section-head">
+      <span class="eyebrow">Catálogo</span>
+      <h2>Mascotas en adopción</h2>
+      <p>Filtra por especie, tamaño, edad y ciudad para encontrar a tu próximo compañero.</p>
+    </div>
+
+    <form class="filters" aria-label="Filtros de búsqueda de mascotas">
+      <label>Especie
+        <select name="especie">
+          <option value="">Todas</option>
+          <option>Perro</option>
+          <option>Gato</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label>Tamaño
+        <select name="tamano">
+          <option value="">Cualquiera</option>
+          <option>Pequeño</option>
+          <option>Mediano</option>
+          <option>Grande</option>
+        </select>
+      </label>
+      <label>Edad
+        <select name="edad">
+          <option value="">Cualquiera</option>
+          <option>Cachorro</option>
+          <option>Joven</option>
+          <option>Adulto</option>
+        </select>
+      </label>
+      <label>Ciudad
+        <input type="text" name="ciudad" placeholder="Ej: Bogotá">
+      </label>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <div class="grid-cards">
+      <article class="pet-card">
+        <div class="pet-photo p1">🐕</div>
+        <div class="pet-info">
+          <h3>Manchas</h3>
+          <p class="pet-meta">Perro · Mediano · 2 años · Bogotá</p>
+          <a href="#">Ver ficha completa →</a>
+        </div>
+      </article>
+      <article class="pet-card">
+        <div class="pet-photo p2">🐈</div>
+        <div class="pet-info">
+          <h3>Toby</h3>
+          <p class="pet-meta">Gato · Pequeño · 1 año · Medellín</p>
+          <a href="#">Ver ficha completa →</a>
+        </div>
+      </article>
+      <article class="pet-card">
+        <div class="pet-photo p3">🐕</div>
+        <div class="pet-info">
+          <h3>Luna</h3>
+          <p class="pet-meta">Perra · Grande · 4 años · Cali</p>
+          <a href="#">Ver ficha completa →</a>
+        </div>
+      </article>
+      <article class="pet-card">
+        <div class="pet-photo p4">🐈</div>
+        <div class="pet-info">
+          <h3>Mishi</h3>
+          <p class="pet-meta">Gata · Mediano · Cachorra · Bogotá</p>
+          <a href="#">Ver ficha completa →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona" style="background:var(--papel);">
+    <div class="section-head">
+      <span class="eyebrow">Proceso</span>
+      <h2>Cómo funciona una adopción</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Explora</h3><p>Filtra el catálogo y conoce la historia de cada mascota publicada por los refugios.</p></div>
+      <div class="step"><div class="num">02</div><h3>Postúlate</h3><p>Completa el formulario de solicitud de adopción con tus datos de contacto.</p></div>
+      <div class="step"><div class="num">03</div><h3>Conecta</h3><p>El refugio revisa tu solicitud y coordina contigo la entrega responsable.</p></div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO DE SOLICITUD -->
+  <section class="form-section" id="solicitud">
+    <div class="section-head">
+      <span class="eyebrow">Formulario</span>
+      <h2>Solicitud de adopción</h2>
+      <p>Completa tus datos y el refugio se pondrá en contacto contigo.</p>
+    </div>
+    <form class="card-form">
+      <label>Nombre completo
+        <input type="text" name="nombre" required minlength="3" placeholder="Tu nombre">
+      </label>
+      <label>Correo electrónico
+        <input type="email" name="correo" required placeholder="tucorreo@dominio.com">
+      </label>
+      <label>Teléfono
+        <input type="tel" name="telefono" required pattern="[0-9]{7,10}" placeholder="3001234567">
+      </label>
+      <label>Ciudad
+        <input type="text" name="ciudad" required placeholder="Ciudad de residencia">
+      </label>
+      <label class="full">Mascota de interés
+        <select name="mascota">
+          <option>Manchas — Perro mediano</option>
+          <option>Toby — Gato pequeño</option>
+          <option>Luna — Perra grande</option>
+          <option>Mishi — Gata cachorra</option>
+        </select>
+      </label>
+      <label class="full">Cuéntanos sobre tu hogar
+        <textarea name="mensaje" rows="4" placeholder="Espacio disponible, otras mascotas, experiencia previa..."></textarea>
+        <small>Esta información ayuda al refugio a evaluar tu solicitud.</small>
+      </label>
+      <button type="submit">Enviar solicitud</button>
+    </form>
+  </section>
+
+  <!-- REFUGIOS -->
+  <section id="refugios" style="background:var(--papel);">
+    <div class="section-head">
+      <span class="eyebrow">Aliados</span>
+      <h2>¿Eres un refugio o fundación?</h2>
+      <p>Regístrate en Huellas, publica tus mascotas disponibles y gestiona las solicitudes de adopción desde un solo panel.</p>
+      <a class="btn-primary" style="display:inline-block;margin-top:1em;background:var(--oxido);color:#fff;" href="#">Registrar mi refugio</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contacto">
+  <div class="footer-grid">
+    <div>
+      <h3>🐾 Huellas</h3>
+      <p style="font-size:.88rem;max-width:32ch;">Plataforma de adopción y bienestar de mascotas. Ingeniería Web I — UMB, 2026.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1rem;">Explorar</h3>
+      <ul>
+        <li><a href="#adopcion">Mascotas en adopción</a></li>
+        <li><a href="#refugios">Refugios</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:1rem;">Contacto</h3>
+      <ul>
+        <li>contacto@huellas.co</li>
+        <li>Bogotá, Colombia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Huellas — Proyecto académico UMB</span>
+    <span>Ingeniería Web I</span>
+  </div>
+</footer>
+
+</body>
+</html>
